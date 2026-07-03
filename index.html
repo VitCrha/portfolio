@@ -259,29 +259,7 @@
         .process-card p {
             color: var(--secondary);
             font-size: 0.95rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .process-card.clickable {
-            cursor: pointer;
-        }
-
-        .process-card.clickable:hover {
-            border-color: rgba(0, 0, 0, 0.12);
-        }
-
-        .process-card .card-cta {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: gap 0.2s;
-        }
-
-        .process-card.clickable:hover .card-cta {
-            gap: 0.7rem;
+            margin-bottom: 0;
         }
 
         /* Accent borders per card */
@@ -507,125 +485,6 @@
             transform: translateY(0);
         }
 
-        /* ---------- MODAL ---------- */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(4px);
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-content {
-            background: var(--bg);
-            border-radius: 20px;
-            max-width: 900px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            transform: scale(0.9) translateY(20px);
-            transition: transform 0.3s ease;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: scale(1) translateY(0);
-        }
-
-        .modal-header {
-            padding: 1.8rem 2rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            background: var(--bg);
-            z-index: 1;
-        }
-
-        .modal-header h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .modal-close {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(0, 0, 0, 0.05);
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-
-        .modal-close:hover {
-            background: rgba(0, 0, 0, 0.1);
-        }
-
-        .modal-body {
-            padding: 1.5rem 2rem 2rem;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .gallery-item {
-            aspect-ratio: 4/3;
-            background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--secondary);
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 2px dashed rgba(0, 0, 0, 0.12);
-            transition: border-color 0.2s, background 0.2s;
-        }
-
-        .gallery-item:hover {
-            border-color: rgba(0, 0, 0, 0.25);
-            background: linear-gradient(135deg, #f5f5f5, #f0f0f0);
-        }
-
-        .gallery-item .placeholder-icon {
-            font-size: 2rem;
-            margin-bottom: 0.3rem;
-            opacity: 0.4;
-        }
-
-        /* Category-specific modal colors */
-        .modal-overlay.illustration .modal-header h2 { color: #c2703a; }
-        .modal-overlay.graphic-design .modal-header h2 { color: #7c5db0; }
-        .modal-overlay.apps-ui .modal-header h2 { color: #3a7ac2; }
-        .modal-overlay.ai-experiments .modal-header h2 { color: #3a9a6a; }
-
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 768px) {
             .process-grid {
@@ -679,23 +538,6 @@
 
             .project-body {
                 padding: 1.2rem 1.2rem 1.5rem;
-            }
-
-            .modal-overlay {
-                padding: 1rem;
-            }
-
-            .modal-header {
-                padding: 1.2rem 1.5rem;
-            }
-
-            .modal-body {
-                padding: 1rem 1.5rem 1.5rem;
-            }
-
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1rem;
             }
         }
 
@@ -752,33 +594,29 @@
             <div class="process-grid">
 
                 <!-- Visual side -->
-                <div class="process-card card-visual-1 fade-up clickable" data-category="illustration" data-title="Illustration" data-icon="✏️">
+                <div class="process-card card-visual-1 fade-up">
                     <div class="icon">✏️</div>
                     <h3>Illustration</h3>
                     <p>Stylized characters, digital paintings, and visual storytelling.</p>
-                    <span class="card-cta">View work →</span>
                 </div>
 
-                <div class="process-card card-visual-2 fade-up clickable" data-category="graphic-design" data-title="Graphic Design" data-icon="🎨">
+                <div class="process-card card-visual-2 fade-up">
                     <div class="icon">🎨</div>
                     <h3>Graphic Design</h3>
                     <p>Branding, editorial, print, and visual identities.</p>
-                    <span class="card-cta">View work →</span>
                 </div>
 
                 <!-- Build side -->
-                <div class="process-card card-build-1 fade-up clickable" data-category="apps-ui" data-title="Apps & UI/UX" data-icon="⚡">
+                <div class="process-card card-build-1 fade-up">
                     <div class="icon">⚡</div>
                     <h3>Apps &amp; UI/UX</h3>
                     <p>Mobile-first products with clean, intuitive interfaces.</p>
-                    <span class="card-cta">View work →</span>
                 </div>
 
-                <div class="process-card card-build-2 fade-up clickable" data-category="ai-experiments" data-title="AI Experiments" data-icon="🧠">
+                <div class="process-card card-build-2 fade-up">
                     <div class="icon">🧠</div>
                     <h3>AI Experiments</h3>
                     <p>Enhancing creative workflows with AI-assisted development.</p>
-                    <span class="card-cta">View work →</span>
                 </div>
 
                 <div class="process-sub">
@@ -860,7 +698,8 @@
                         design, custom artwork, and AI-assisted development.
                     </p>
                     <p>
-                        I believe creativity shouldn't stop at visuals, it should continue all the way to the finished experience.
+                        I believe creativity shouldn't stop at visuals—it should continue all the way to the 
+                        finished experience.
                     </p>
                 </div>
 
@@ -916,100 +755,6 @@
                 header.classList.add('scrolled');
             } else {
                 header.classList.remove('scrolled');
-            }
-        });
-    </script>
-
-    <!-- ===== MODAL OVERLAY ===== -->
-    <div class="modal-overlay" id="galleryModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2><span class="modal-icon"></span> <span class="modal-title"></span></h2>
-                <button class="modal-close" aria-label="Close modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="gallery-grid" id="galleryGrid">
-                    <!-- Gallery items will be inserted here -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Modal functionality for process cards
-        const modal = document.getElementById('galleryModal');
-        const modalTitle = modal.querySelector('.modal-title');
-        const modalIcon = modal.querySelector('.modal-icon');
-        const galleryGrid = document.getElementById('galleryGrid');
-        const closeBtn = modal.querySelector('.modal-close');
-
-        const categoryData = {
-            'illustration': {
-                title: 'Illustration',
-                icon: '✏️',
-                items: ['Character Design 1', 'Digital Painting', 'Character Design 2', 'Visual Story', 'Concept Art']
-            },
-            'graphic-design': {
-                title: 'Graphic Design',
-                icon: '🎨',
-                items: ['Brand Identity', 'Editorial Layout', 'Print Design', 'Logo Collection', 'Visual Identity']
-            },
-            'apps-ui': {
-                title: 'Apps & UI/UX',
-                icon: '⚡',
-                items: ['Mobile App UI', 'Dashboard Design', 'Landing Page', 'Component Library', 'User Flow']
-            },
-            'ai-experiments': {
-                title: 'AI Experiments',
-                icon: '🧠',
-                items: ['AI Art Project', 'Generative Design', 'Neural Art', 'AI Workflow', 'Creative Tool']
-            }
-        };
-
-        function openModal(category) {
-            const data = categoryData[category];
-            if (!data) return;
-
-            modalTitle.textContent = data.title;
-            modalIcon.textContent = data.icon;
-            modal.className = 'modal-overlay active ' + category;
-
-            // Populate gallery with placeholders
-            galleryGrid.innerHTML = data.items.map((item, i) => `
-                <div class="gallery-item">
-                    <div style="text-align: center;">
-                        <div class="placeholder-icon">${data.icon}</div>
-                        <div>${item}</div>
-                    </div>
-                </div>
-            `).join('');
-
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Add click handlers to process cards
-        document.querySelectorAll('.process-card.clickable').forEach(card => {
-            card.addEventListener('click', () => {
-                const category = card.dataset.category;
-                openModal(category);
-            });
-        });
-
-        // Close modal handlers
-        closeBtn.addEventListener('click', closeModal);
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                closeModal();
             }
         });
     </script>
