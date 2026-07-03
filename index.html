@@ -294,6 +294,128 @@
             padding: 0 1rem;
         }
 
+        /* ---------- PROCESS INTERACTIVE (sidebar + gallery) ---------- */
+        .process-card {
+            cursor: pointer;
+        }
+
+        .process-active-view {
+            display: none;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-top: 1rem;
+        }
+
+        .process-interactive.active .process-grid {
+            display: none;
+        }
+
+        .process-interactive.active .process-active-view {
+            display: flex;
+        }
+
+        .process-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: var(--bg);
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-tab:hover {
+            color: var(--text);
+            border-color: rgba(0, 0, 0, 0.14);
+        }
+
+        .sidebar-tab.active {
+            color: var(--text);
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid var(--peach);
+        }
+
+        .sidebar-tab .icon {
+            font-size: 1.2rem;
+        }
+
+        .process-gallery {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .gallery-header h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .gallery-close {
+            background: none;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 40px;
+            padding: 0.45rem 1.1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            font-family: var(--font);
+            transition: all 0.2s ease;
+        }
+
+        .gallery-close:hover {
+            color: var(--text);
+            border-color: rgba(0, 0, 0, 0.25);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #f0f0f0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
         /* ---------- PROJECTS ---------- */
         .projects-grid {
             display: grid;
@@ -315,6 +437,11 @@
         .project-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+        }
+
+        a.project-card {
+            text-decoration: none;
+            color: inherit;
         }
 
         .project-thumb {
@@ -539,6 +666,26 @@
             .project-body {
                 padding: 1.2rem 1.2rem 1.5rem;
             }
+
+            .process-active-view {
+                flex-direction: column;
+            }
+
+            .process-sidebar {
+                flex-direction: row;
+                width: 100%;
+                overflow-x: auto;
+                gap: 0.5rem;
+            }
+
+            .sidebar-tab {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 480px) {
@@ -591,37 +738,54 @@
     <section id="process">
         <div class="container">
             <span class="section-label">My Creative Process</span>
-            <div class="process-grid">
 
-                <!-- Visual side -->
-                <div class="process-card card-visual-1 fade-up">
-                    <div class="icon">✏️</div>
-                    <h3>Illustration</h3>
-                    <p>Stylized characters, digital paintings, and visual storytelling.</p>
+            <div class="process-interactive" id="processInteractive">
+
+                <div class="process-grid" id="processGrid">
+
+                    <!-- Visual side -->
+                    <div class="process-card card-visual-1 fade-up" data-category="illustration">
+                        <div class="icon">✏️</div>
+                        <h3>Illustration</h3>
+                        <p>Stylized characters, digital paintings, and visual storytelling.</p>
+                    </div>
+
+                    <div class="process-card card-visual-2 fade-up" data-category="design">
+                        <div class="icon">🎨</div>
+                        <h3>Graphic Design</h3>
+                        <p>Branding, editorial, print, and visual identities.</p>
+                    </div>
+
+                    <!-- Build side -->
+                    <div class="process-card card-build-1 fade-up" data-category="apps">
+                        <div class="icon">⚡</div>
+                        <h3>Apps &amp; UI/UX</h3>
+                        <p>Mobile-first products with clean, intuitive interfaces.</p>
+                    </div>
+
+                    <div class="process-card card-build-2 fade-up" data-category="ai">
+                        <div class="icon">🧠</div>
+                        <h3>AI Experiments</h3>
+                        <p>Enhancing creative workflows with AI-assisted development.</p>
+                    </div>
+
+                    <div class="process-sub">
+                        <span>Visual &nbsp;·&nbsp; Build</span>
+                    </div>
                 </div>
 
-                <div class="process-card card-visual-2 fade-up">
-                    <div class="icon">🎨</div>
-                    <h3>Graphic Design</h3>
-                    <p>Branding, editorial, print, and visual identities.</p>
+                <!-- Active view: sidebar tabs + image gallery -->
+                <div class="process-active-view" id="processActiveView">
+                    <div class="process-sidebar" id="processSidebar"></div>
+                    <div class="process-gallery">
+                        <div class="gallery-header">
+                            <h3 id="galleryTitle"></h3>
+                            <button class="gallery-close" id="galleryClose">✕ Close</button>
+                        </div>
+                        <div class="gallery-grid" id="galleryGrid"></div>
+                    </div>
                 </div>
 
-                <!-- Build side -->
-                <div class="process-card card-build-1 fade-up">
-                    <div class="icon">⚡</div>
-                    <h3>Apps &amp; UI/UX</h3>
-                    <p>Mobile-first products with clean, intuitive interfaces.</p>
-                </div>
-
-                <div class="process-card card-build-2 fade-up">
-                    <div class="icon">🧠</div>
-                    <h3>AI Experiments</h3>
-                    <p>Enhancing creative workflows with AI-assisted development.</p>
-                </div>
-
-                <div class="process-sub">
-                    <span>Visual &nbsp;·&nbsp; Build</span>
-                </div>
             </div>
         </div>
     </section>
@@ -656,31 +820,25 @@
                     </div>
                 </div>
 
-                <!-- Art Gallery (Coming Soon) -->
-                <div class="project-card fade-up">
-                    <div class="project-thumb thumb-gallery">
-                        🖼️ Art Gallery
-                        <span class="badge">Coming Soon</span>
-                    </div>
+                <!-- Art Gallery -->
+                <a href="https://www.behance.net/vitcrha" target="_blank" class="project-card fade-up">
+                    <div class="project-thumb thumb-gallery">🖼️ Art Gallery</div>
                     <div class="project-body">
                         <h3>Art Gallery</h3>
                         <p>Curated collection of illustrations and paintings, from character art to personal projects.</p>
-                        <span class="project-link disabled">Coming soon</span>
+                        <span class="project-link">View on Behance <span>→</span></span>
                     </div>
-                </div>
+                </a>
 
-                <!-- Graphic Design Collection (Coming Soon) -->
-                <div class="project-card fade-up">
-                    <div class="project-thumb thumb-graphic">
-                        📐 Graphic Design
-                        <span class="badge">Coming Soon</span>
-                    </div>
+                <!-- Graphic Design Collection -->
+                <a href="https://drive.google.com/file/d/15btS6xTyvwm33PVG0lyyYXmzTe9Kfhr0/view?usp=sharing" target="_blank" class="project-card fade-up">
+                    <div class="project-thumb thumb-graphic">📐 Graphic Design</div>
                     <div class="project-body">
                         <h3>Graphic Design Collection</h3>
                         <p>Branding, editorial design, print work, and visual identities for clients.</p>
-                        <span class="project-link disabled">Coming soon</span>
+                        <span class="project-link">View collection <span>→</span></span>
                     </div>
-                </div>
+                </a>
 
             </div>
         </div>
@@ -757,6 +915,112 @@
                 header.classList.remove('scrolled');
             }
         });
+
+        // ===== INTERACTIVE PROCESS GALLERY =====
+        // Replace these placeholder image URLs with your own pictures.
+        // Just swap each URL string below for a link to your image
+        // (keeping the same order), or see the upload guide in chat.
+        const processData = {
+            illustration: {
+                title: 'Illustration',
+                icon: '✏️',
+                images: [
+                    'https://picsum.photos/seed/illustration1/500/375',
+                    'https://picsum.photos/seed/illustration2/500/375',
+                    'https://picsum.photos/seed/illustration3/500/375',
+                    'https://picsum.photos/seed/illustration4/500/375',
+                    'https://picsum.photos/seed/illustration5/500/375',
+                    'https://picsum.photos/seed/illustration6/500/375'
+                ]
+            },
+            design: {
+                title: 'Graphic Design',
+                icon: '🎨',
+                images: [
+                    'https://picsum.photos/seed/graphicdesign1/500/375',
+                    'https://picsum.photos/seed/graphicdesign2/500/375',
+                    'https://picsum.photos/seed/graphicdesign3/500/375',
+                    'https://picsum.photos/seed/graphicdesign4/500/375',
+                    'https://picsum.photos/seed/graphicdesign5/500/375',
+                    'https://picsum.photos/seed/graphicdesign6/500/375'
+                ]
+            },
+            apps: {
+                title: 'Apps & UI/UX',
+                icon: '⚡',
+                images: [
+                    'https://picsum.photos/seed/appsui1/500/375',
+                    'https://picsum.photos/seed/appsui2/500/375',
+                    'https://picsum.photos/seed/appsui3/500/375',
+                    'https://picsum.photos/seed/appsui4/500/375',
+                    'https://picsum.photos/seed/appsui5/500/375',
+                    'https://picsum.photos/seed/appsui6/500/375'
+                ]
+            },
+            ai: {
+                title: 'AI Experiments',
+                icon: '🧠',
+                images: [
+                    'https://picsum.photos/seed/aiexp1/500/375',
+                    'https://picsum.photos/seed/aiexp2/500/375',
+                    'https://picsum.photos/seed/aiexp3/500/375',
+                    'https://picsum.photos/seed/aiexp4/500/375',
+                    'https://picsum.photos/seed/aiexp5/500/375',
+                    'https://picsum.photos/seed/aiexp6/500/375'
+                ]
+            }
+        };
+
+        const processInteractive = document.getElementById('processInteractive');
+        const processSidebar = document.getElementById('processSidebar');
+        const galleryTitle = document.getElementById('galleryTitle');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const galleryClose = document.getElementById('galleryClose');
+        let currentCategory = null;
+
+        function renderSidebar() {
+            processSidebar.innerHTML = Object.entries(processData).map(([key, data]) => `
+                <button class="sidebar-tab ${key === currentCategory ? 'active' : ''}" data-category="${key}">
+                    <span class="icon">${data.icon}</span> ${data.title}
+                </button>
+            `).join('');
+
+            processSidebar.querySelectorAll('.sidebar-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCategory = btn.dataset.category;
+                    renderSidebar();
+                    renderGallery();
+                });
+            });
+        }
+
+        function renderGallery() {
+            const data = processData[currentCategory];
+            galleryTitle.textContent = data.title;
+            galleryGrid.innerHTML = data.images.map((src, i) => `
+                <div class="gallery-item">
+                    <img src="${src}" alt="${data.title} sample ${i + 1}" loading="lazy">
+                </div>
+            `).join('');
+        }
+
+        function openCategory(category) {
+            currentCategory = category;
+            processInteractive.classList.add('active');
+            renderSidebar();
+            renderGallery();
+        }
+
+        function closeGallery() {
+            processInteractive.classList.remove('active');
+            currentCategory = null;
+        }
+
+        document.querySelectorAll('#processGrid .process-card').forEach(card => {
+            card.addEventListener('click', () => openCategory(card.dataset.category));
+        });
+
+        galleryClose.addEventListener('click', closeGallery);
     </script>
 
 </body>
